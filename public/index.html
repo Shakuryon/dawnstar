@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Donjamin France | Voice Actor &amp; Casting Director</title>
+  <meta name="description" content="Donjamin France (Dawnstar) is a voice actor and casting director based in Ohio, with a wide vocal range for narration, animation and video games.">
+  <meta name="theme-color" content="#0b0a2a">
+  <meta property="og:title" content="Donjamin France | Voice Actor &amp; Casting Director">
+  <meta property="og:description" content="A wide vocal range for narration, animation and video games. Hear the character reel.">
+  <meta property="og:type" content="website">
+  <!-- TODO: add canonical URL and og:image once the real domain is chosen -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="media.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Donjamin France",
+    "alternateName": "Dawnstar",
+    "jobTitle": "Voice Actor and Casting Director",
+    "description": "Voice actor and casting director based in Ohio, working in narration, animation and video games.",
+    "address": { "@type": "PostalAddress", "addressRegion": "OH", "addressCountry": "US" },
+    "memberOf": { "@type": "Organization", "name": "Regal Vox Studios" }
+  }
+  </script>
+</head>
+<body class="is-locked">
+
+  <!-- Name-entry gate (original UI, inspired by the soft look of a fantasy name screen) -->
+  <div class="gate" id="gate" role="dialog" aria-label="Welcome">
+    <div class="gate__shafts" aria-hidden="true"></div>
+    <div class="gate__panel">
+      <div class="gate__row">
+        <span class="gate__label">Name</span>
+        <span class="gate__field" id="gateField" aria-live="polite"><span id="gateText"></span><span class="gate__caret" aria-hidden="true"></span></span>
+      </div>
+      <button class="gate__next" id="gateNext" type="button">Next</button>
+    </div>
+    <p class="gate__hint">Every voice begins with a name.</p>
+  </div>
+
+  <!-- Scroll-driven sky: night, then twilight, then dawn -->
+  <div class="sky" aria-hidden="true">
+    <div class="sky__layer sky__night" id="skyNight"></div>
+    <div class="sky__layer sky__stars" id="skyStars"></div>
+    <div class="sky__layer sky__twilight" id="skyTwilight"></div>
+    <div class="sky__layer sky__dawn" id="skyDawn"></div>
+    <div class="sky__shafts" id="skyShafts"></div>
+    <div class="sun" id="sun"><span class="sun__rays"></span><span class="sun__disc"></span></div>
+    <div class="ridge ridge--back"></div>
+    <div class="ridge ridge--mid"></div>
+    <div class="ridge ridge--front"></div>
+    <div class="flash" id="flash"></div>
+  </div>
+
+  <header class="topbar">
+    <a class="sigil" href="#top" aria-label="Dawnstar home">
+      <span class="sigil__star" aria-hidden="true"></span>
+      <span class="sigil__word">Dawnstar</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#reel">Reel</a>
+      <a href="#about">About</a>
+      <a href="#studio">Studio</a>
+      <a href="#letter">Letter</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO: eye cut-in -->
+    <section class="hero" id="hero">
+      <div class="cutin" id="cutin">
+        <div class="cutin__slab" aria-hidden="true"></div>
+        <div class="cutin__frame">
+          <img class="cutin__img" src="assets/eyes-cutin.png" alt="A stylized close-up of Donjamin France's eyes behind gold-framed glasses">
+          <span class="cutin__shine" aria-hidden="true"></span>
+        </div>
+        <p class="cutin__tag" aria-hidden="true">Voice Actor</p>
+      </div>
+      <div class="hero__text">
+        <h1 class="hero__name">Donjamin France</h1>
+        <p class="hero__sub">Voice actor &amp; casting director <span class="dot" aria-hidden="true"></span> Ohio</p>
+        <p class="hero__lede">Narration. Animation. Video games. A voice that wakes the story up.</p>
+        <a class="btn btn--gold" href="#reel">Hear the reel</a>
+      </div>
+      <p class="scrollcue" aria-hidden="true">Scroll toward the dawn</p>
+    </section>
+
+    <!-- REEL -->
+    <section class="section" id="reel">
+      <div class="panel reveal">
+        <p class="eyebrow">Demos</p>
+        <h2 class="title">Character Reel</h2>
+
+        <div class="player" id="player">
+          <button class="player__btn" id="playBtn" type="button" aria-label="Play character reel"><span class="player__icon"></span></button>
+          <div class="player__body">
+            <div class="player__meta">
+              <span class="player__name">Donjamin France: Character Reel</span>
+              <span class="player__time"><span id="tNow">0:00</span> / <span id="tTotal">1:20</span></span>
+            </div>
+            <div class="player__bars" id="bars" aria-hidden="true"></div>
+            <div class="player__track" id="track" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+              <span class="player__fill" id="fill"></span>
+            </div>
+          </div>
+          <audio id="audio" preload="metadata" src="assets/character-reel.mp3"></audio>
+        </div>
+
+        <div class="slots">
+          <!-- TODO: swap each sealed slot for a real <audio> player once the demo files arrive -->
+          <div class="slot"><span class="slot__lock" aria-hidden="true"></span><span class="slot__name">Narration</span><span class="slot__note">Sealed until the reel arrives</span></div>
+          <div class="slot"><span class="slot__lock" aria-hidden="true"></span><span class="slot__name">Animation</span><span class="slot__note">Sealed until the reel arrives</span></div>
+          <div class="slot"><span class="slot__lock" aria-hidden="true"></span><span class="slot__name">Video Games</span><span class="slot__note">Sealed until the reel arrives</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT + CREDITS + TRAINING -->
+    <section class="section" id="about">
+      <div class="panel reveal">
+        <p class="eyebrow">About</p>
+        <h2 class="title">A hammer for hard-to-nail roles</h2>
+        <p class="body">Donjamin France is a voice actor and casting director based in Ohio, originally from New York City. A wide vocal range and a variety of voices let him adapt across narration, animation and video games, and he aims to be the actor you call when a role is hard to nail.</p>
+        <p class="body">He is a member of <strong>Regal Vox Studios</strong>, a voiceover collective founded in early 2025.</p>
+        <!-- TODO: Donjamin may want to add a personal line here (theater background, favorite genres) -->
+      </div>
+
+      <div class="duo">
+        <div class="panel reveal">
+          <p class="eyebrow">Credits</p>
+          <h3 class="subtitle">In production</h3>
+          <ul class="list">
+            <li class="list__item list__item--sealed"><span class="slot__lock" aria-hidden="true"></span><span>Project to be announced</span><em>In Production</em></li>
+            <li class="list__item list__item--sealed"><span class="slot__lock" aria-hidden="true"></span><span>Project to be announced</span><em>In Production</em></li>
+          </ul>
+        </div>
+        <div class="panel reveal">
+          <p class="eyebrow">Training</p>
+          <h3 class="subtitle">In voiceover education since October 2024</h3>
+          <ul class="list">
+            <li class="list__item"><span>Voiceover 101</span><em>Jamil Burger &amp; Joe Geoffney, 2024</em></li>
+            <li class="list__item"><span>3 Day VO Bootcamp</span><em>2024</em></li>
+            <li class="list__item"><span>Voiceover 201</span><em>Joe Geoffney, 2025</em></li>
+            <li class="list__item"><span>Emotions &amp; Choices Workshop</span><em>Josh Portillo, 2025</em></li>
+            <li class="list__item"><span>Scene Study: Partner Scenes</span><em>Jeme Casco, 2025</em></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDIO -->
+    <section class="section" id="studio">
+      <div class="panel reveal">
+        <p class="eyebrow">Studio</p>
+        <h2 class="title">A home studio, tuned for clean takes</h2>
+        <ul class="gear">
+          <li class="gear__item"><span class="gear__k">Microphones</span><span class="gear__v">Warm Audio WA-87 R2 &middot; Shure SM7dB &middot; Synco Mic D2</span></li>
+          <li class="gear__item"><span class="gear__k">Interface &amp; preamp</span><span class="gear__v">Focusrite Scarlett 2i2 (4th Gen) &middot; Cloudlifter CL-1</span></li>
+          <li class="gear__item"><span class="gear__k">Software</span><span class="gear__v">Reaper &middot; Audacity</span></li>
+          <li class="gear__item"><span class="gear__k">Space</span><span class="gear__v">DIY home studio</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- LETTER / CONTACT (dawn) -->
+    <section class="section section--dawn" id="letter">
+      <article class="letter reveal">
+        <span class="letter__sun" aria-hidden="true"></span>
+        <p class="letter__hand">Dear storyteller,</p>
+        <!-- TODO: placeholder letter copy written by ShakurWebsites; Donjamin to confirm or rewrite -->
+        <p class="letter__hand">If you have a role that is hard to nail, a manuscript that needs a voice, or a world that needs someone to wake it up, I would love to hear about it.</p>
+        <p class="letter__hand letter__sign">Donjamin <span class="sigil__star sigil__star--ink" aria-hidden="true"></span></p>
+        <div class="links">
+          <!-- TODO: replace each # with the real profile link -->
+          <a class="btn btn--ink" href="#" data-todo="email">Write to me</a>
+          <a class="btn btn--line" href="#" data-todo="casting-call-club">Casting Call Club</a>
+          <a class="btn btn--line" href="#" data-todo="bluesky">Bluesky</a>
+          <a class="btn btn--line" href="#" data-todo="tiktok">TikTok</a>
+          <a class="btn btn--line" href="#" data-todo="discord">Discord</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; Donjamin France. Website created by <a href="https://www.shakuryon.com">ShakurWebsites</a></p>
+  </footer>
+
+  <script src="index.js"></script>
+</body>
+</html>
