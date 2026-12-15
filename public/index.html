@@ -5,14 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Donjamin France | Voice Actor &amp; Casting Director</title>
   <meta name="description" content="Donjamin France (Dawnstar) is a voice actor and casting director based in Ohio, with a wide vocal range for narration, animation and video games.">
-  <meta name="theme-color" content="#0b0a2a">
+  <meta name="theme-color" content="#070818">
   <meta property="og:title" content="Donjamin France | Voice Actor &amp; Casting Director">
   <meta property="og:description" content="A wide vocal range for narration, animation and video games. Hear the character reel.">
   <meta property="og:type" content="website">
   <!-- TODO: add canonical URL and og:image once the real domain is chosen -->
+  <link rel="preload" href="assets/fonts/RiseOfKingdom.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Cinzel:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="media.css">
   <script type="application/ld+json">
@@ -29,79 +30,159 @@
   </script>
 </head>
 <body class="is-locked">
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- Name-entry gate (original UI, inspired by the soft look of a fantasy name screen) -->
-  <div class="gate" id="gate" role="dialog" aria-label="Welcome">
-    <div class="gate__shafts" aria-hidden="true"></div>
-    <div class="gate__panel">
-      <div class="gate__row">
-        <span class="gate__label">Name</span>
-        <span class="gate__field" id="gateField" aria-live="polite"><span id="gateText"></span><span class="gate__caret" aria-hidden="true"></span></span>
-      </div>
-      <button class="gate__next" id="gateNext" type="button">Next</button>
+  <!-- ============ TITLE SCREEN (preloader) ============ -->
+  <div class="title" id="title" role="dialog" aria-modal="true" aria-labelledby="titleName">
+    <canvas class="title__motes" id="titleMotes" aria-hidden="true"></canvas>
+    <div class="title__fog title__fog--a" aria-hidden="true"></div>
+    <div class="title__fog title__fog--b" aria-hidden="true"></div>
+    <div class="title__shafts" aria-hidden="true"></div>
+    <div class="title__ring" aria-hidden="true"><span></span><span></span></div>
+
+    <div class="title__center">
+      <div class="title__bloom" aria-hidden="true"></div>
+      <h1 class="title__name" id="titleName">Dawnstar</h1>
+      <p class="title__sub">Donjamin France <span aria-hidden="true">&middot;</span> Voice Actor</p>
     </div>
-    <p class="gate__hint">Every voice begins with a name.</p>
+
+    <p class="title__press" id="titlePress">Press any key</p>
+
+    <div class="title__choice" id="titleChoice" hidden>
+      <p class="title__ask">Enter with music?</p>
+      <div class="title__btns">
+        <button class="rune" type="button" data-enter="music">With music</button>
+        <button class="rune" type="button" data-enter="silent">In silence</button>
+      </div>
+    </div>
   </div>
 
-  <!-- Scroll-driven sky: night, then twilight, then dawn -->
+  <!-- ============ SKY (scroll-driven) ============ -->
   <div class="sky" aria-hidden="true">
-    <div class="sky__layer sky__night" id="skyNight"></div>
+    <div class="sky__layer sky__night"></div>
     <div class="sky__layer sky__stars" id="skyStars"></div>
     <div class="sky__layer sky__twilight" id="skyTwilight"></div>
     <div class="sky__layer sky__dawn" id="skyDawn"></div>
+    <div class="sky__hope" id="skyHope"></div>
     <div class="sky__shafts" id="skyShafts"></div>
     <div class="sun" id="sun"><span class="sun__rays"></span><span class="sun__disc"></span></div>
     <div class="ridge ridge--back"></div>
     <div class="ridge ridge--mid"></div>
+    <div class="fog fog--a"></div>
     <div class="ridge ridge--front"></div>
+    <div class="fog fog--b"></div>
     <div class="flash" id="flash"></div>
   </div>
+  <canvas class="motes" id="motes" aria-hidden="true"></canvas>
 
+  <!-- ============ TOP BAR ============ -->
   <header class="topbar">
-    <a class="sigil" href="#top" aria-label="Dawnstar home">
+    <a class="sigil" href="#top" aria-label="Dawnstar, back to top">
       <span class="sigil__star" aria-hidden="true"></span>
       <span class="sigil__word">Dawnstar</span>
     </a>
     <nav class="nav" aria-label="Main">
-      <a href="#reel">Reel</a>
-      <a href="#about">About</a>
-      <a href="#studio">Studio</a>
-      <a href="#letter">Letter</a>
+      <a class="nav__link" href="#reel">Reel</a>
+      <a class="nav__link" href="#about">About</a>
+      <a class="nav__link" href="#studio">Studio</a>
+      <a class="nav__link" href="#letter">Letter</a>
     </nav>
+    <button class="rune rune--icon" id="musicBtn" type="button" aria-pressed="false" aria-label="Music off. Turn music on">
+      <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="rune__txt" id="musicTxt">Music</span>
+    </button>
   </header>
 
-  <main id="top">
+  <!-- Optional background music. Drop the track in at this path. -->
+  <audio id="music" preload="none" loop src="assets/audio/dawnstar-theme.mp3"></audio>
 
-    <!-- HERO: eye cut-in -->
-    <section class="hero" id="hero">
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top" aria-labelledby="heroName">
       <div class="cutin" id="cutin">
-        <div class="cutin__slab" aria-hidden="true"></div>
-        <div class="cutin__frame">
-          <img class="cutin__img" src="assets/eyes-cutin.png" alt="A stylized close-up of Donjamin France's eyes behind gold-framed glasses">
-          <span class="cutin__shine" aria-hidden="true"></span>
-        </div>
+        <svg class="cutin__svg" viewBox="-30 100 1320 500" role="img" aria-labelledby="cutinTitle">
+          <title id="cutinTitle">Donjamin France in a gold-framed cut-in card</title>
+          <defs>
+            <linearGradient id="bandFill" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0" stop-color="#1c2638"/>
+              <stop offset=".45" stop-color="#3e5068"/>
+              <stop offset=".8" stop-color="#6c6aa6"/>
+              <stop offset="1" stop-color="#9a80c4"/>
+            </linearGradient>
+            <radialGradient id="bandGlow" cx=".7" cy=".55" r=".55">
+              <stop offset="0" stop-color="#f6d58a" stop-opacity=".55"/>
+              <stop offset="1" stop-color="#f6d58a" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="starFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fff3c8"/>
+              <stop offset="1" stop-color="#e8b04f"/>
+            </linearGradient>
+            <clipPath id="bandClip"><path d="M-20 419 L15 412 L44 401 L78 416 L104 398 L131 384 L164 381 L192 348 L230 361 L251 355 L268 349 L295 350 L313 342 L340 332 L360 329 L379 323 L408 352 L426 314 L462 321 L487 312 L515 293 L544 296 L573 294 L597 280 L632 266 L671 266 L687 256 L715 241 L741 253 L760 226 L789 240 L818 236 L843 228 L865 222 L886 218 L916 208 L937 213 L966 195 L995 189 L1026 178 L1057 183 L1080 178 L1096 166 L1115 160 L1143 153 L1181 157 L1180 150 L1205 300 L1190 470 L1172 478 L1140 485 L1107 480 L1087 478 L1051 479 L1017 479 L986 482 L960 486 L931 491 L903 515 L865 495 L833 500 L799 510 L780 504 L757 505 L727 504 L709 515 L688 518 L656 517 L631 516 L605 516 L570 525 L546 531 L510 524 L474 535 L447 538 L421 535 L396 534 L372 566 L346 545 L317 544 L295 544 L261 546 L242 558 L212 571 L182 545 L165 563 L136 555 L99 569 L67 571 L31 572 L7 551 L-20 575 Z"/></clipPath>
+            <clipPath id="popClip"><path d="M-20 -40 L1300 -40 L1300 470 L1190 469 L1172 478 L1140 485 L1107 480 L1087 478 L1051 479 L1017 479 L986 482 L960 486 L931 491 L903 515 L865 495 L833 500 L799 510 L780 504 L757 505 L727 504 L709 515 L688 518 L656 517 L631 516 L605 516 L570 525 L546 531 L510 524 L474 535 L447 538 L421 535 L396 534 L372 566 L346 545 L317 544 L295 544 L261 546 L242 558 L212 571 L182 545 L165 563 L136 555 L99 569 L67 571 L31 572 L7 551 L-20 575 Z"/></clipPath>
+          </defs>
+
+          <g class="cutin__band">
+            <!-- ink shadow -->
+            <use href="#bandShape" transform="translate(-10 12)" fill="#0b0a1a"/>
+            <path id="bandShape" d="M-20 419 L15 412 L44 401 L78 416 L104 398 L131 384 L164 381 L192 348 L230 361 L251 355 L268 349 L295 350 L313 342 L340 332 L360 329 L379 323 L408 352 L426 314 L462 321 L487 312 L515 293 L544 296 L573 294 L597 280 L632 266 L671 266 L687 256 L715 241 L741 253 L760 226 L789 240 L818 236 L843 228 L865 222 L886 218 L916 208 L937 213 L966 195 L995 189 L1026 178 L1057 183 L1080 178 L1096 166 L1115 160 L1143 153 L1181 157 L1180 150 L1205 300 L1190 470 L1172 478 L1140 485 L1107 480 L1087 478 L1051 479 L1017 479 L986 482 L960 486 L931 491 L903 515 L865 495 L833 500 L799 510 L780 504 L757 505 L727 504 L709 515 L688 518 L656 517 L631 516 L605 516 L570 525 L546 531 L510 524 L474 535 L447 538 L421 535 L396 534 L372 566 L346 545 L317 544 L295 544 L261 546 L242 558 L212 571 L182 545 L165 563 L136 555 L99 569 L67 571 L31 572 L7 551 L-20 575 Z" fill="url(#bandFill)"/>
+            <rect x="0" y="0" width="1280" height="640" fill="url(#bandGlow)" clip-path="url(#bandClip)"/>
+            <g clip-path="url(#bandClip)" class="cutin__streaks">
+              <path d="M-40 520 L1240 200" stroke="#cfd8ff" stroke-opacity=".12" stroke-width="22"/>
+              <path d="M-40 470 L1240 160" stroke="#f6d58a" stroke-opacity=".18" stroke-width="5"/>
+              <path d="M-40 560 L1240 250" stroke="#cfd8ff" stroke-opacity=".08" stroke-width="40"/>
+            </g>
+
+            <use href="#bandShape" fill="none" stroke="#f2c96b" stroke-opacity=".85" stroke-width="2.5"/>
+            <path class="cutin__frags" fill="#dfe6f2" fill-opacity=".55" d="M394 307 L431 334 L458 369 L430 347 Z M223 339 L244 324 L270 325 L253 335 Z M245 339 L268 327 L293 322 L275 332 Z M1110 143 L1139 128 L1171 128 L1148 138 Z M680 243 L712 220 L748 205 L723 223 Z M196 336 L234 345 L269 363 L239 355 Z M66 548 L32 555 L-2 549 L25 545 Z M983 464 L944 478 L903 476 L934 466 Z M717 488 L692 509 L662 521 L683 505 Z M132 545 L106 563 L76 567 L97 555 Z"/>
+          </g>
+
+            <g class="cutin__words" clip-path="url(#bandClip)">
+              <text class="cutin__word" x="96" y="500" transform="rotate(-12.7 96 500)">DAWNSTAR</text>
+              <text class="cutin__word cutin__word--ghost" x="104" y="492" transform="rotate(-12.7 96 500)">DAWNSTAR</text>
+            </g>
+
+          <g class="cutin__photo" clip-path="url(#popClip)">
+            <image href="assets/donjamin-cutout.webp" x="600" y="70" width="540" height="511" preserveAspectRatio="xMidYMid meet"/>
+          </g>
+
+          <g class="cutin__stars">
+            <path transform="translate(-9 11)" fill="#0b0a1a" d="M1165 60 L1188 160 L1270 190 L1188 220 L1165 330 L1142 220 L1060 190 L1142 160 Z"/>
+            <path fill="url(#starFill)" stroke="#0b0a1a" stroke-width="6" d="M1165 60 L1188 160 L1270 190 L1188 220 L1165 330 L1142 220 L1060 190 L1142 160 Z"/>
+            <path transform="translate(-6 8)" fill="#0b0a1a" d="M1075 330 L1088 385 L1135 402 L1088 419 L1075 478 L1062 419 L1015 402 L1062 385 Z"/>
+            <path fill="url(#starFill)" stroke="#0b0a1a" stroke-width="5" d="M1075 330 L1088 385 L1135 402 L1088 419 L1075 478 L1062 419 L1015 402 L1062 385 Z"/>
+          </g>
+        </svg>
         <p class="cutin__tag" aria-hidden="true">Voice Actor</p>
       </div>
+
       <div class="hero__text">
-        <h1 class="hero__name">Donjamin France</h1>
+        <p class="hero__kicker">The voice before the dawn</p>
+        <h2 class="hero__name" id="heroName">Donjamin France</h2>
         <p class="hero__sub">Voice actor &amp; casting director <span class="dot" aria-hidden="true"></span> Ohio</p>
-        <p class="hero__lede">Narration. Animation. Video games. A voice that wakes the story up.</p>
-        <a class="btn btn--gold" href="#reel">Hear the reel</a>
+        <p class="hero__lede">Narration. Animation. Video games. A voice for the roles that are hard to nail.</p>
+        <div class="hero__cta">
+          <a class="rune rune--lit" href="#reel">Hear the reel</a>
+          <a class="rune" href="#letter">Send a letter</a>
+        </div>
       </div>
-      <p class="scrollcue" aria-hidden="true">Scroll toward the dawn</p>
+      <p class="scrollcue" aria-hidden="true"><span>Scroll toward the dawn</span></p>
     </section>
 
-    <!-- REEL -->
-    <section class="section" id="reel">
-      <div class="panel reveal">
-        <p class="eyebrow">Demos</p>
-        <h2 class="title">Character Reel</h2>
+    <!-- ============ REEL ============ -->
+    <section class="section" id="reel" aria-labelledby="reelTitle">
+      <div class="frame reveal">
+        <header class="frame__head">
+          <span class="frame__icon" aria-hidden="true"></span>
+          <p class="eyebrow">Demos</p>
+        </header>
+        <h2 class="title2" id="reelTitle">Character Reel</h2>
 
         <div class="player" id="player">
-          <button class="player__btn" id="playBtn" type="button" aria-label="Play character reel"><span class="player__icon"></span></button>
+          <button class="rune rune--round" id="playBtn" type="button" aria-label="Play character reel"><span class="player__icon" aria-hidden="true"></span></button>
           <div class="player__body">
             <div class="player__meta">
-              <span class="player__name">Donjamin France: Character Reel</span>
+              <span class="player__name">Donjamin France &middot; Character Reel</span>
               <span class="player__time"><span id="tNow">0:00</span> / <span id="tTotal">1:20</span></span>
             </div>
             <div class="player__bars" id="bars" aria-hidden="true"></div>
@@ -113,36 +194,45 @@
         </div>
 
         <div class="slots">
-          <!-- TODO: swap each sealed slot for a real <audio> player once the demo files arrive -->
-          <div class="slot"><span class="slot__lock" aria-hidden="true"></span><span class="slot__name">Narration</span><span class="slot__note">Sealed until the reel arrives</span></div>
-          <div class="slot"><span class="slot__lock" aria-hidden="true"></span><span class="slot__name">Animation</span><span class="slot__note">Sealed until the reel arrives</span></div>
-          <div class="slot"><span class="slot__lock" aria-hidden="true"></span><span class="slot__name">Video Games</span><span class="slot__note">Sealed until the reel arrives</span></div>
+          <!-- TODO: swap each sealed slot for a real player once the demo files arrive -->
+          <div class="slot"><span class="lock" aria-hidden="true"></span><span class="slot__name">Narration</span><span class="slot__note">Sealed until the reel arrives</span></div>
+          <div class="slot"><span class="lock" aria-hidden="true"></span><span class="slot__name">Animation</span><span class="slot__note">Sealed until the reel arrives</span></div>
+          <div class="slot"><span class="lock" aria-hidden="true"></span><span class="slot__name">Video Games</span><span class="slot__note">Sealed until the reel arrives</span></div>
         </div>
       </div>
     </section>
 
-    <!-- ABOUT + CREDITS + TRAINING -->
-    <section class="section" id="about">
-      <div class="panel reveal">
-        <p class="eyebrow">About</p>
-        <h2 class="title">A hammer for hard-to-nail roles</h2>
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about" aria-labelledby="aboutTitle">
+      <div class="frame reveal">
+        <header class="frame__head">
+          <span class="frame__icon" aria-hidden="true"></span>
+          <p class="eyebrow">About</p>
+        </header>
+        <h2 class="title2" id="aboutTitle">A hammer for hard-to-nail roles</h2>
         <p class="body">Donjamin France is a voice actor and casting director based in Ohio, originally from New York City. A wide vocal range and a variety of voices let him adapt across narration, animation and video games, and he aims to be the actor you call when a role is hard to nail.</p>
         <p class="body">He is a member of <strong>Regal Vox Studios</strong>, a voiceover collective founded in early 2025.</p>
         <!-- TODO: Donjamin may want to add a personal line here (theater background, favorite genres) -->
       </div>
 
       <div class="duo">
-        <div class="panel reveal">
-          <p class="eyebrow">Credits</p>
-          <h3 class="subtitle">In production</h3>
+        <div class="frame reveal">
+          <header class="frame__head">
+            <span class="frame__icon" aria-hidden="true"></span>
+            <p class="eyebrow">Credits</p>
+          </header>
+          <h3 class="title3">In production</h3>
           <ul class="list">
-            <li class="list__item list__item--sealed"><span class="slot__lock" aria-hidden="true"></span><span>Project to be announced</span><em>In Production</em></li>
-            <li class="list__item list__item--sealed"><span class="slot__lock" aria-hidden="true"></span><span>Project to be announced</span><em>In Production</em></li>
+            <li class="list__item list__item--sealed"><span class="lock" aria-hidden="true"></span><span>Project to be announced</span><em>In Production</em></li>
+            <li class="list__item list__item--sealed"><span class="lock" aria-hidden="true"></span><span>Project to be announced</span><em>In Production</em></li>
           </ul>
         </div>
-        <div class="panel reveal">
-          <p class="eyebrow">Training</p>
-          <h3 class="subtitle">In voiceover education since October 2024</h3>
+        <div class="frame reveal">
+          <header class="frame__head">
+            <span class="frame__icon" aria-hidden="true"></span>
+            <p class="eyebrow">Training</p>
+          </header>
+          <h3 class="title3">In voiceover education since October 2024</h3>
           <ul class="list">
             <li class="list__item"><span>Voiceover 101</span><em>Jamil Burger &amp; Joe Geoffney, 2024</em></li>
             <li class="list__item"><span>3 Day VO Bootcamp</span><em>2024</em></li>
@@ -154,11 +244,14 @@
       </div>
     </section>
 
-    <!-- STUDIO -->
-    <section class="section" id="studio">
-      <div class="panel reveal">
-        <p class="eyebrow">Studio</p>
-        <h2 class="title">A home studio, tuned for clean takes</h2>
+    <!-- ============ STUDIO ============ -->
+    <section class="section" id="studio" aria-labelledby="studioTitle">
+      <div class="frame reveal">
+        <header class="frame__head">
+          <span class="frame__icon" aria-hidden="true"></span>
+          <p class="eyebrow">Studio</p>
+        </header>
+        <h2 class="title2" id="studioTitle">A home studio, tuned for clean takes</h2>
         <ul class="gear">
           <li class="gear__item"><span class="gear__k">Microphones</span><span class="gear__v">Warm Audio WA-87 R2 &middot; Shure SM7dB &middot; Synco Mic D2</span></li>
           <li class="gear__item"><span class="gear__k">Interface &amp; preamp</span><span class="gear__v">Focusrite Scarlett 2i2 (4th Gen) &middot; Cloudlifter CL-1</span></li>
@@ -168,28 +261,100 @@
       </div>
     </section>
 
-    <!-- LETTER / CONTACT (dawn) -->
-    <section class="section section--dawn" id="letter">
+    <!-- ============ LETTER (dawn) ============ -->
+    <section class="section section--dawn" id="letter" aria-labelledby="letterTitle">
       <article class="letter reveal">
         <span class="letter__sun" aria-hidden="true"></span>
-        <p class="letter__hand">Dear storyteller,</p>
+        <h2 class="visually-hidden" id="letterTitle">Send Donjamin a letter</h2>
         <!-- TODO: placeholder letter copy written by ShakurWebsites; Donjamin to confirm or rewrite -->
-        <p class="letter__hand">If you have a role that is hard to nail, a manuscript that needs a voice, or a world that needs someone to wake it up, I would love to hear about it.</p>
-        <p class="letter__hand letter__sign">Donjamin <span class="sigil__star sigil__star--ink" aria-hidden="true"></span></p>
-        <div class="links">
-          <!-- TODO: replace each # with the real profile link -->
-          <a class="btn btn--ink" href="#" data-todo="email">Write to me</a>
-          <a class="btn btn--line" href="#" data-todo="casting-call-club">Casting Call Club</a>
-          <a class="btn btn--line" href="#" data-todo="bluesky">Bluesky</a>
-          <a class="btn btn--line" href="#" data-todo="tiktok">TikTok</a>
-          <a class="btn btn--line" href="#" data-todo="discord">Discord</a>
-        </div>
+        <p class="letter__hand">Dear storyteller,</p>
+        <p class="letter__hand">If you have a role that is hard to nail, a manuscript that needs a voice, or a world that needs someone to wake it up, write to me below. I read every letter.</p>
+
+        <form class="letter__form" id="letterForm" name="contact" method="POST" action="/?sent=1#letter" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="contact">
+          <p class="visually-hidden"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+          <div class="field">
+            <label class="field__label" for="fName">Your name</label>
+            <input class="field__input" id="fName" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label class="field__label" for="fEmail">Your email</label>
+            <input class="field__input" id="fEmail" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label class="field__label" for="fType">The work</label>
+            <select class="field__input" id="fType" name="project">
+              <option>Audiobook narration</option>
+              <option>Animation</option>
+              <option>Video game</option>
+              <option>Casting help</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="field field--wide">
+            <label class="field__label" for="fMsg">Your letter</label>
+            <textarea class="field__input" id="fMsg" name="message" rows="5" required></textarea>
+          </div>
+          <div class="letter__foot">
+            <p class="letter__sign">Donjamin <span class="sigil__star sigil__star--ink" aria-hidden="true"></span></p>
+            <button class="seal" type="submit"><span class="seal__wax" aria-hidden="true"></span><span class="seal__txt">Seal &amp; send</span></button>
+          </div>
+          <p class="letter__sent" id="letterSent" role="status" hidden>Your letter is on its way. Thank you.</p>
+        </form>
       </article>
     </section>
   </main>
 
-  <footer class="footer">
-    <p>&copy; Donjamin France. Website created by <a href="https://www.shakuryon.com">ShakurWebsites</a></p>
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer" aria-labelledby="footTitle">
+    <div class="footer__rule" aria-hidden="true"></div>
+    <div class="footer__cols">
+      <div class="footer__brand">
+        <a class="sigil" href="#top"><span class="sigil__star" aria-hidden="true"></span><span class="sigil__word" id="footTitle">Dawnstar</span></a>
+        <p>Donjamin France, voice actor and casting director based in Ohio. Narration, animation and video games.</p>
+        <a class="rune rune--sm" href="#top">Back to top</a>
+      </div>
+      <nav class="footer__col" aria-label="Footer navigation">
+        <h3 class="footer__h">Navigate</h3>
+        <ul>
+          <li><a href="#top">Home</a></li>
+          <li><a href="#reel">Character reel</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#studio">Studio</a></li>
+          <li><a href="#letter">Send a letter</a></li>
+        </ul>
+      </nav>
+      <div class="footer__col">
+        <h3 class="footer__h">Directory</h3>
+        <ul>
+          <li><a href="#reel">Demos</a></li>
+          <li><a href="#about">Credits</a></li>
+          <li><a href="#about">Training</a></li>
+          <li><a href="#studio">Equipment</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h3 class="footer__h">Connect</h3>
+        <ul>
+          <!-- TODO: replace each # with the real profile link -->
+          <li><a href="#" data-todo="casting-call-club">Casting Call Club</a></li>
+          <li><a href="#" data-todo="bluesky">Bluesky</a></li>
+          <li><a href="#" data-todo="tiktok">TikTok</a></li>
+          <li><a href="#" data-todo="discord">Discord</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h3 class="footer__h">Accessibility</h3>
+        <ul>
+          <li><button class="footer__toggle" id="motionBtn" type="button" aria-pressed="false">Reduce effects</button></li>
+          <li><button class="footer__toggle" id="musicBtn2" type="button" aria-pressed="false">Music: off</button></li>
+          <li><a href="#main">Skip to content</a></li>
+        </ul>
+        <p class="footer__note">Built to be keyboard and screen reader friendly, and it respects your system's reduced-motion setting.</p>
+      </div>
+    </div>
+    <p class="footer__credit">&copy; <span id="year">2026</span> Donjamin France &middot; Website created by <a href="https://www.shakuryon.com">ShakurWebsites</a></p>
   </footer>
 
   <script src="index.js"></script>

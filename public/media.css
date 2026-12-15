@@ -1,41 +1,48 @@
-/* Breakpoints: 1200 / 992 / 768 / 576 / 400 (placeholder values, tweak to taste) */
+/* Breakpoints: 1200 / 992 / 768 / 576 / 400 */
 
 @media (max-width: 1200px) {
-  .panel, .duo { width: min(100%, 860px); }
+  .frame, .duo { width: min(100%, 880px); }
 }
 
 @media (max-width: 992px) {
-  .hero__name { font-size: clamp(2.4rem, 9vw, 4.6rem); }
+  .nav__link { padding: 0.4rem 0.7rem; letter-spacing: 0.12em; }
   .gear__k { flex-basis: 100%; }
 }
 
 @media (max-width: 768px) {
   body { font-size: 1.1rem; }
-  .topbar { padding: 0.7rem 1rem; }
-  .nav { gap: 1rem; }
-  .nav a { font-size: 0.85rem; }
+  .topbar { padding: 0.6rem 0.9rem; gap: 0.6rem; }
+  .topbar .sigil__word { display: none; }
+  .nav { gap: 0; justify-content: flex-start; }
+  .nav__link { font-size: 0.72rem; padding: 0.35rem 0.55rem; letter-spacing: 0.08em; }
   .section { padding: 5rem 1rem; }
   .player { flex-wrap: wrap; justify-content: center; }
   .player__body { flex-basis: 100%; }
-  .cutin__tag { bottom: -1.1rem; }
+  .hero { padding-top: 5rem; }
+  .cutin__tag { bottom: -4%; }
+  .sun { left: 50%; }
+  .section--dawn { padding-bottom: 40vh; }
 }
 
 @media (max-width: 576px) {
-  .sigil__word { display: none; }
-  .topbar { gap: 0.8rem; }
-  .nav { flex: 1 1 auto; justify-content: flex-end; gap: 0.9rem; }
-  .nav a { font-size: 0.8rem; letter-spacing: 0.06em; }
+  .rune--icon .rune__txt { display: none; }
+  .cutin__tag { bottom: -18%; left: 2%; font-size: 0.85rem; }
+  .cutin { margin-bottom: 1.4rem; }
+  .rune--icon { padding: 0.3rem 0.7rem; }
+  .hero__sub { flex-wrap: wrap; justify-content: center; gap: 0.3rem 0.6rem; font-size: 0.8rem; letter-spacing: 0.1em; }
   .dot { display: none; }
-  .hero { gap: 1.3rem; padding-top: 5.5rem; }
-  .hero__sub { flex-wrap: wrap; justify-content: center; gap: 0.4rem 0.7rem; font-size: 0.9rem; letter-spacing: 0.1em; }
-  .panel { padding: 1.6rem 1.1rem; }
-  .gate__row { flex-direction: column; }
-  .gate__label { justify-content: center; padding: 0.3rem 0; }
-  .links .btn { flex: 1 1 100%; text-align: center; }
+  .hero__kicker { letter-spacing: 0.24em; font-size: 0.75rem; }
+  .hero__cta .rune { flex: 1 1 100%; }
+  .frame { padding: 1.6rem 1.1rem; }
+  .title__choice { padding: 1rem 1.2rem; width: 92%; }
+  .title__sub { letter-spacing: 0.22em; }
+  .letter__foot { justify-content: center; }
+  .seal { width: 100%; justify-content: center; }
+  .footer__brand { max-width: none; }
 }
 
 @media (max-width: 400px) {
-  .hero__name { font-size: 2.3rem; }
-  .player__btn { width: 3.3rem; height: 3.3rem; }
+  .nav__link { font-size: 0.66rem; padding: 0.3rem 0.4rem; }
+  .rune--round { width: 3.5rem; height: 3.5rem; }
   .letter { padding: 2.2rem 1.1rem; }
 }
