@@ -407,7 +407,7 @@ ul { list-style: none; }
 }
 .cutin { position: relative; width: min(100%, 980px); }
 .cutin__word { font-family: var(--title); font-size: 100px; letter-spacing: 9px; fill: #fff4d6; fill-opacity: 0.94; }
-.cutin__word--ghost { fill: none; stroke: #f2c96b; stroke-width: 1.4; stroke-opacity: 0.5; }
+.cutin__word--ghost { fill: none; stroke: #f2c96b; stroke-width: 1.4; stroke-opacity: 0.5;  transform: rotate(360deg);}
 .cutin__words { opacity: 0; }
 body.is-live .cutin__words { animation: fadeIn 0.6s ease 0.6s forwards; }
 .cutin__svg { width: 100%; height: auto; overflow: visible; }
